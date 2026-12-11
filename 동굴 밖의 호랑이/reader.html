@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14251f">
+  <title>동굴 밖의 호랑이</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      color: #fff1d7;
+      background: #14251f;
+      font: 1rem / 1.55 "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+      word-break: keep-all;
+    }
+    * { box-sizing: border-box; }
+    body { max-width: 44rem; margin: 0 auto; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid #ffca85; outline-offset: 4px; }
+    header { padding: 16px 16px 0; }
+    header a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+    h1 { font-size: clamp(1.45rem, 5vw, 2rem); margin: 4px 0 0; }
+    .episode-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      font-size: .875rem;
+    }
+    .episode-nav a, .episode-nav [aria-disabled] {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .episode-nav a { background: #294337; border: 1px solid #708878; }
+    .episode-nav [aria-disabled] { color: #b1bfb4; border: 1px solid #40554b; }
+    .episode-nav [aria-current] { color: #ffcd88; font-variant-numeric: tabular-nums; }
+    #art { display: block; width: 100%; height: auto; background: #fcf4e4; }
+    #art[hidden] { display: none; }
+    #error { padding: 16px; }
+  </style>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../index.html">동굴 밖의 호랑이</a>
+    <h1 id="episode-title"></h1>
+  </header>
+  <nav class="episode-nav" aria-label="회차 이동"></nav>
+  <main>
+    <p id="error" role="status" hidden>회차 이미지를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>
+    <noscript><p>회차를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    <img id="art" alt="" hidden>
+  </main>
+  <nav class="episode-nav" aria-label="읽은 뒤 회차 이동"></nav>
+</body>
+</html>
